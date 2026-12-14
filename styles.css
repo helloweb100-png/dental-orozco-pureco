@@ -393,7 +393,7 @@ html.pin-ok .paso.activo { opacity: 1; transform: none; pointer-events: auto; }
 .mono-aro svg { position: absolute; inset: 0; animation: giro 24s linear infinite; }
 .mono-aro b { font: 800 1.6rem var(--f-titulo); color: var(--indigo); }
 .cred-sello { height: 84px; width: auto; opacity: .9; }
-.cred-ced { color: var(--azul-600); font-size: .68rem; }
+.cred-ced { color: var(--indigo); font-size: .88rem; font-weight: 500; }
 .cred h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
 .cred-tit { font: 500 1.2rem var(--f-serif); font-style: italic; color: var(--magenta); font-size: 1.5rem; line-height: 1.1; }
 .cred p:not(.mono):not(.cred-tit) { color: var(--texto-suave); }
@@ -751,3 +751,6 @@ html.reduce .scan-g { opacity: 0; }
 .faq    { background-image: url("assets/marca-agua.png"); background-repeat: no-repeat; background-size: var(--mw); background-position: left 2% bottom 3rem; }
 .cto    { background-image: url("assets/marca-agua-blanca.png"); background-repeat: no-repeat; background-size: var(--mw); background-position: right 2% bottom 3rem; }
 .pie    { background-image: url("assets/marca-agua-blanca.png"); background-repeat: no-repeat; background-size: var(--mw); background-position: right 2% top 2rem; }
+
+/* Teléfono en la tarjeta de la sede */
+.sede-dir a { color: var(--azul-600); font-weight: 700; }

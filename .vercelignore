@@ -5,3 +5,7 @@ node_modules
 *.log
 Thumbs.db
 .DS_Store
+
+# Archivos de trabajo del cliente (notas de voz, capturas, fotos originales): nunca se publican
+/whatsapp-audio-*
+/whatsapp-image-*
