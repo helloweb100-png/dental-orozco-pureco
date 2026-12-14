@@ -7,6 +7,9 @@
 /* Único lugar donde vive el número de WhatsApp (10 dígitos, sin prefijo).
    Si queda vacío, los botones y el envío de WhatsApp se ocultan. */
 const WHATSAPP_NUMERO = "4523382645";
+/* WhatsApp directo de la Dra. María Guadalupe Orozco Pureco: solo para citas de ortodoncia
+   (botones con data-wa-orto y el formulario cuando lo único que se elige es Ortodoncia). */
+const WHATSAPP_ORTODONCIA = "3325076437";
 const WA_PREFIJO = "52";
 
 (function () {
@@ -47,10 +50,11 @@ const WA_PREFIJO = "52";
 
   /* ---------- WhatsApp ---------- */
   const waNum = (WHATSAPP_NUMERO || '').replace(/\D/g, '');
-  const waUrl = t => 'https://wa.me/' + WA_PREFIJO + waNum + '?text=' + encodeURIComponent(t);
+  const waOrto = (WHATSAPP_ORTODONCIA || '').replace(/\D/g, '') || waNum;
+  const waUrl = (t, num) => 'https://wa.me/' + WA_PREFIJO + (num || waNum) + '?text=' + encodeURIComponent(t);
   $$('[data-wa]').forEach(a => {
     if (!waNum) { a.hidden = true; return; }
-    a.href = waUrl(a.dataset.wa);
+    a.href = waUrl(a.dataset.wa, a.hasAttribute('data-wa-orto') ? waOrto : waNum);
     a.target = '_blank';
     a.rel = 'noopener';
   });
@@ -496,7 +500,7 @@ const WA_PREFIJO = "52";
   } catch (e) { horaMx = new Date().getHours(); }
   let sedeSug = 0, txtChip = 'Ahora: urgencias y citas en Santa Clara. Confirme siempre por WhatsApp.';
   if (horaMx >= 10 && horaMx < 15) { sedeSug = 1; txtChip = 'Por horario, ahora le conviene: Ixtaro (10:00–15:00). Confirme siempre por WhatsApp.'; }
-  else if (horaMx >= 16 && horaMx < 20) { sedeSug = 2; txtChip = 'Por horario, ahora le conviene: Camémbaro (16:00–20:00, confirme el día). Confirme siempre por WhatsApp.'; }
+  else if (horaMx >= 14 && horaMx < 20) { sedeSug = 2; txtChip = 'Por horario, ahora le conviene: Camémbaro (14:00–20:00, todos los días). Confirme siempre por WhatsApp.'; }
   const chipTxt = $('#sedesChipTxt'); if (chipTxt) chipTxt.textContent = txtChip;
   activarSede(sedeSug);
   $$('.hs').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); b.classList.toggle('abierto'); }));
@@ -613,8 +617,9 @@ const WA_PREFIJO = "52";
       (sede === 'Ayúdenme a elegir' ? '(ayúdenme a elegir la sede)' : 'en ' + sede) + '.' +
       (motivos.length ? ' Me interesa: ' + motivos.join(', ') + '.' : '') +
       (msg ? ' ' + msg : '') + ' Vi su página web.';
-    const w = window.open(waUrl(texto), '_blank');
-    if (w) { try { w.opener = null; } catch (x) {} } else { window.location.href = waUrl(texto); }
+    const destino = (motivos.length === 1 && motivos[0] === 'Ortodoncia') ? waOrto : waNum;
+    const w = window.open(waUrl(texto, destino), '_blank');
+    if (w) { try { w.opener = null; } catch (x) {} } else { window.location.href = waUrl(texto, destino); }
   });
   $('#f-nombre').addEventListener('input', () => { $('#errNombre').hidden = true; });
 

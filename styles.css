@@ -734,3 +734,20 @@ html.reduce .ecg, html.reduce .traza, html.reduce .scan-g { animation: none; }
 html.reduce .ecg { stroke-dashoffset: 0; }
 html.reduce .scan-g { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .ecg { animation: none !important; stroke-dashoffset: 0; } .scan-g { opacity: 0; } }
+
+/* ---------- Marca de agua · logo del dentista (pedido del cliente) ----------
+   Pictograma translúcido detrás del contenido, una esquina distinta por sección.
+   Solo usa background-image: no toca capas, z-index ni animaciones. La transparencia ya viene
+   en las imágenes (marca-agua.png = tinta oscura; marca-agua-blanca.png = para fondos oscuros). */
+:root { --mw: clamp(200px, 34vw, 480px); }
+.hero   { background-image: url("assets/marca-agua.png"), linear-gradient(180deg, #F5FAFF 0%, #E6F2FD 100%); background-repeat: no-repeat; background-size: var(--mw), auto; background-position: left -3% bottom 5rem, 0 0; }
+.manif  { background-image: url("assets/marca-agua.png"), linear-gradient(180deg, #E6F2FD, var(--fondo) 40%); background-repeat: no-repeat; background-size: var(--mw), auto; background-position: right 3% top 14svh, 0 0; }
+.serv   { background-image: url("assets/marca-agua-blanca.png"); background-repeat: no-repeat; background-size: var(--mw); background-position: left 2% bottom 4rem; }
+.anat   { background-image: url("assets/marca-agua-blanca.png"), linear-gradient(180deg, var(--noche), var(--noche-2)); background-repeat: no-repeat; background-size: var(--mw), auto; background-position: right 3% top 14svh, 0 0; }
+.esp    { background-image: url("assets/marca-agua.png"); background-repeat: no-repeat; background-size: var(--mw); background-position: right 2% top 3rem; }
+.sedes  { background-image: url("assets/marca-agua.png"); background-repeat: no-repeat; background-size: var(--mw); background-position: right 2% top 3rem; }
+.fam    { background-image: url("assets/marca-agua.png"), linear-gradient(180deg, var(--fondo) 0%, var(--azul-100) 100%); background-repeat: no-repeat; background-size: var(--mw), auto; background-position: left 2% bottom 3rem, 0 0; }
+.proceso { background-image: url("assets/marca-agua.png"); background-repeat: no-repeat; background-size: var(--mw); background-position: right 2% top 3rem; }
+.faq    { background-image: url("assets/marca-agua.png"); background-repeat: no-repeat; background-size: var(--mw); background-position: left 2% bottom 3rem; }
+.cto    { background-image: url("assets/marca-agua-blanca.png"); background-repeat: no-repeat; background-size: var(--mw); background-position: right 2% bottom 3rem; }
+.pie    { background-image: url("assets/marca-agua-blanca.png"); background-repeat: no-repeat; background-size: var(--mw); background-position: right 2% top 2rem; }
